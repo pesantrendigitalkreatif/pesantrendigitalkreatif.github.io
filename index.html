@@ -163,7 +163,7 @@ var FAN=[
 var SEMUA=POKOK.concat(KHUSUS,FAN);
 function isiMenu(id,list){var el=document.getElementById(id);el.innerHTML='';list.forEach(function(m){var b=document.createElement('button');b.className='warna-'+m.slug;b.textContent=m.judul;b.onclick=function(){bukaMenu(m);};el.appendChild(b);});}
 function renderSemua(){isiMenu('menuPokok',POKOK);isiMenu('menuKhusus',KHUSUS);isiMenu('menuFan',FAN);}
-function bukaMenu(m){var url=BASE+slug+'.html';document.getElementById('popupJudul').textContent=m.judul;document.getElementById('popupLinkTeks').textContent=url;document.getElementById('popupBuka').href=url;document.getElementById('popupLink').classList.add('buka');}
+function bukaMenu(m){var url=BASE+m.slug;document.getElementById('popupJudul').textContent=m.judul;document.getElementById('popupLinkTeks').textContent=url;document.getElementById('popupBuka').href=url;document.getElementById('popupLink').classList.add('buka');}
 function tutupPopup(){document.getElementById('popupLink').classList.remove('buka');}
 document.getElementById('popupLink').addEventListener('click',function(e){if(e.target===this)tutupPopup();});
 
@@ -174,7 +174,7 @@ document.getElementById('popupLink').addEventListener('click',function(e){if(e.t
    2. Upload file itu ke GitHub Pages (nama file = ujung link)
    3. Tambah 1 baris di bawah ini:
       {judul:'Nama Menu', slug:'namafile'},
-   Maka linknya otomatis jadi: https://pesantrendigitalkreatif.github.io/waris.html
+   Maka linknya otomatis jadi: https://pesantrendigitalkreatif.github.io/waris
    Coding panjang (misal dari Kitab Al-Umm) disimpan di file terpisahnya,
    bukan di website utama ini.
    ============================================================ */
