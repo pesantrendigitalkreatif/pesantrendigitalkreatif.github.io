@@ -171,6 +171,12 @@ body.admin .admin-only{display:block}
 .admin-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:3000;display:none;align-items:center;justify-content:center;padding:16px}
 .admin-overlay.buka{display:flex}
 .admin-box{background:#fff;border-radius:14px;width:100%;max-width:420px;padding:20px;text-align:center;line-height:1.8}
+
+/* --- Terkunci sebelum gabung: isi web tidak bisa dilihat / diklik --- */
+body.terkunci{overflow:hidden}
+body.terkunci .wrap, body.terkunci footer, body.terkunci .menu{visibility:hidden}
+body.terkunci header{visibility:visible}
+body.terkunci header .h-teks p{visibility:visible}
 </style>
 </head>
 <body>
@@ -190,8 +196,8 @@ body.admin .admin-only{display:block}
 <button type="button" class="btn-bidang" onclick="bukaPopup('tafsir')"><b>Tafsir Al-Qur'an</b><span>Penjelasan makna ayat Al-Qur'an.</span></button>
 <button type="button" class="btn-bidang" onclick="bukaPopup('hadist')"><b>Syarah Hadist</b><span>Penjelasan hadis Nabi Muhammad SAW.</span></button>
 <button type="button" class="btn-bidang" onclick="bukaPopup('hikmah')"><b>Ilmu Hikmah</b><span>Hikmah &amp; pelajaran berharga dari kisah.</span></button></div>
-<div class="m-card"><b>Kalkulator Waris</b><p class="kecil" style="margin:0 0 8px">Hitung pembagian waris (faraid) secara sederhana. Coding kalkulatornya bisa diedit / ditempel coding khususmu di dalam popup.</p><button type="button" class="emas m-full" onclick="bukaPopup('waris')">Buka Kalkulator Waris</button></div>
-<div class="m-card"><b>Kalkulator Zakat</b><p class="kecil" style="margin:0 0 8px">Hitung zakat mal, zakat fitrah, dan zakat profesi. Coding kalkulatornya bisa diedit / ditempel coding khususmu di dalam popup.</p><button type="button" class="emas m-full" onclick="bukaPopup('zakat')">Buka Kalkulator Zakat</button></div>
+<div class="m-card"><b>Kalkulator Waris</b><p class="kecil" style="margin:0 0 8px">Hitung pembagian waris (faraid) secara sederhana.</p><button type="button" class="emas m-full" onclick="bukaPopup('waris')">Buka Kalkulator Waris</button></div>
+<div class="m-card"><b>Kalkulator Zakat</b><p class="kecil" style="margin:0 0 8px">Hitung zakat mal, zakat fitrah, dan zakat profesi.</p><button type="button" class="emas m-full" onclick="bukaPopup('zakat')">Buka Kalkulator Zakat</button></div>
 <div class="m-card" style="grid-column:1 / -1"><b>12 Fan &mdash; 12 Cabang Ilmu Bahasa Arab</b><p class="kecil" style="margin:0 0 8px">Dari Sharaf hingga Lughoh. Setiap tombol sudah ada keterangannya. Klik salah satu untuk membuka popup halamannya.</p>
 <button type="button" class="btn-bidang" onclick="bukaPopup('fan')"><b>Daftar 12 Fan</b><span>Lihat semua 12 cabang sekaligus.</span></button>
 <button type="button" class="btn-bidang" onclick="bukaPopup('sharaf')"><b>1. Sharaf</b><span>Perubahan bentuk kata.</span></button>
@@ -207,7 +213,7 @@ body.admin .admin-only{display:block}
 <button type="button" class="btn-bidang" onclick="bukaPopup('muhadharat')"><b>11. Muhadharat</b><span>Pidato &amp; percakapan lancar.</span></button>
 <button type="button" class="btn-bidang" onclick="bukaPopup('lughoh')"><b>12. Lughoh</b><span>Kosakata / kamus bahasa Arab.</span></button></div>
 <div class="m-card"><b>Daftar Santri - Koreksi Data</b><p class="kecil" style="margin:0 0 8px">Daftar: tanpa isi nama, cukup klik nomor WA Admin. Koreksi: laporkan kekeliruan data kitab.</p><button type="button" class="emas m-full" onclick="bukaPopup('daftar')">Daftar Santri</button><button type="button" class="m-full" onclick="bukaPopup('koreksi')">Koreksi Data</button></div>
-<div class="m-card"><b>Petunjuk Halaman</b><p class="kecil" style="margin:0">Setiap tombol menu aktif. Klik tombol, terbuka <b>popup halamannya</b>. Di dalam popup: bisa <b>Edit Teks Manual</b>, bisa <b>Edit Coding</b> lalu tempel coding khususmu, lalu <b>Simpan</b>. Setiap bidang ilmu tersimpan terpisah, jadi beda halaman beda editannya.</p><button type="button" class="m-full" onclick="bukaPopup('petunjuk')">Buka Petunjuk</button></div>
+
 </div>
 </div>
 <div class="wrap">
@@ -261,27 +267,27 @@ E-Mail:<br>
 </footer>
 <div class="gerbang" id="gerbang">
 <div class="gerbang-box">
-<div style="font-size:32px">🕌</div>
-<h2>Website Khusus Santri Online</h2>
-<p class="kecil" style="font-size:14px;line-height:1.8">Website ini hanya untuk santri online Pesantren Digital Indonesia.<br>Pengguna baru wajib bergabung dulu dengan klik nomor Pengelola di bawah ini.</p>
+<div style="font-size:32px"></div>
+<h2>Santri Online</h2>
+<p class="kecil" style="font-size:14px;line-height:1.8">Khusus santri online Pesantren Digital Indonesia.<br>Pengguna baru bergabung dulu dengan klik nomor di bawah ini.</p>
 <a href="https://wa.me/6281573960016?text=Assalamu%27alaikum%2C%20saya%20ingin%20bergabung%20menjadi%20Santri%20Online%20Gratis%20Pesantren%20Digital%20Indonesia.%20Mohon%20dicatat%20sebagai%20santri%20online.%20Terima%20kasih." target="_blank" rel="noopener" onclick="gabungViaWA()" style="display:block;text-align:center;text-decoration:none;padding:16px;margin:12px 0;border-radius:12px;background:#C9A227;color:#fff;font-size:17px;font-weight:800">Klik di Sini &mdash; Bergabung via WA<br><span style="font-size:22px">081573960016</span></a>
 <p class="kecil">Gratis. Tanpa isi nama. Tanpa isi nomor.<br>Setelah klik, WhatsApp Pengelola terbuka dan pesan bergabung sudah terisi. Tekan <b>Kirim</b> di WhatsApp.</p>
 <div id="gerbangSesudah" style="display:none">
 <p class="kecil"><b>Sudah kirim pesan ke WA Pengelola?</b><br>Setelah pesan Anda dibaca Pengelola, Anda otomatis tercatat sebagai Santri Online.</p>
-<button type="button" class="emas" onclick="sayaSudahKirim()">Saya Sudah Kirim ke WA &mdash; Buka Website</button>
+<button type="button" class="emas" onclick="sayaSudahKirim()">Saya Sudah Kirim ke WA</button>
 </div>
-<p class="kecil">Pengelola: Kang Badar &bull; HP: 081573960016</p>
+<p class="kecil">Website terkunci. Klik nomor di atas untuk bergabung.<br>Pengelola: Kang Badar &bull; HP: 081573960016</p>
 </div>
 </div>
 <div class="admin-overlay" id="adminOverlay" onclick="if(event.target===this) tutupAdminLogin()">
 <div class="admin-box">
-<h2>Masuk Pengelola</h2>
-<p class="kecil">Hanya pengelola yang bisa membuka dan mengedit coding.<br>Masukkan nomor WA Pengelola:</p>
+<h2>Masuk</h2>
+<p class="kecil">Masukkan nomor:</p>
 <input id="admin_nomor" inputmode="tel" placeholder="Contoh: 081573960016" style="text-align:center;font-size:18px;font-weight:700">
 <div id="admin_error" class="merah"></div>
-<button type="button" class="emas" onclick="masukAdmin()">Masuk sebagai Pengelola</button>
+<button type="button" class="emas" onclick="masukAdmin()">Masuk</button>
 <button type="button" class="kembali" onclick="tutupAdminLogin()">Batal</button>
-<p class="kecil">Nomor pengelola yang sah hanya: <b>081573960016</b></p>
+
 </div>
 </div>
 <div class="popup-overlay" id="popupOverlay" onclick="if(event.target===this) tutupPopup()">
@@ -289,24 +295,24 @@ E-Mail:<br>
 <button type="button" class="popup-tutup" onclick="tutupPopup()" aria-label="Tutup popup">✕</button>
 <div id="popupKonten"></div>
 <div class="popup-aksi">
-<button type="button" class="emas admin-only" onclick="salinCodingPopup()">📋 Salin Coding Halaman Ini (Pengelola)</button>
+<button type="button" class="emas admin-only" onclick="salinCodingPopup()">Salin Isi Halaman</button>
 <button type="button" onclick="bukaHalamanPenuhDariPopup()">Buka Halaman Penuh</button>
 <button type="button" class="kembali" onclick="tutupPopup()">Tutup</button>
 </div>
-<p class="kecil" id="popupSalinInfo" style="text-align:center"></p><p class="kecil" id="popupAdminInfo" style="text-align:center"></p>
+<p class="kecil" id="popupSalinInfo" style="text-align:center"></p>
 <div class="popup-editor admin-only">
-<p class="kecil" style="margin:0 0 8px"><b>Edit halaman ini (manual):</b> edit teksnya langsung di popup, atau edit / tempel coding khususmu di kotak bawah, lalu Simpan. Edit tersimpan di perangkat ini, per bidang ilmu, beda halaman beda editan.</p>
+
 <div style="display:flex;gap:8px;flex-wrap:wrap">
-<button type="button" onclick="editTeksPopup()" style="flex:1;min-width:130px;text-align:center">✏️ Edit Teks Manual</button>
-<button type="button" onclick="bukaEditorCoding()" style="flex:1;min-width:130px;text-align:center">🧩 Edit / Tempel Coding</button>
+<button type="button" onclick="editTeksPopup()" style="flex:1;min-width:130px;text-align:center">Ubah Teks</button>
+<button type="button" onclick="bukaEditorCoding()" style="flex:1;min-width:130px;text-align:center">Ubah Isi</button>
 </div>
 <div id="popupEditorCoding" style="display:none;margin-top:10px">
-<label style="font-size:13px;font-weight:700">Coding halaman ini (bisa diedit / ditempel coding khusus):</label>
+<label style="font-size:13px;font-weight:700">Isi halaman:</label>
 <textarea id="popupKodeEditor"></textarea>
-<p class="kecil">Untuk Kalkulator Waris / Zakat: tempel coding khususmu di sini. Kalau codingmu HTML saja, ia akan tampil sebagai halaman. Kalau codingmu butuh JavaScript, simpan fungsi hitungnya dengan nama yang sama (hitungWaris / hitungZakatMal / hitungZakatFitrah / hitungZakatProfesi) agar tombol Hitung tetap jalan.</p>
+
 <div style="display:flex;gap:8px;flex-wrap:wrap">
-<button type="button" class="emas" onclick="simpanCodingPopup()" style="flex:1;text-align:center">💾 Simpan Coding</button>
-<button type="button" onclick="kembalikanCodingAsli()" style="flex:1;text-align:center">↩ Kembalikan ke Asli</button>
+<button type="button" class="emas" onclick="simpanCodingPopup()" style="flex:1;text-align:center">Simpan</button>
+<button type="button" onclick="kembalikanCodingAsli()" style="flex:1;text-align:center">Kembalikan</button>
 </div>
 </div>
 </div>
@@ -320,13 +326,16 @@ var ADMIN_TAMPIL = '081573960016';
 let masuk = localStorage.getItem('pdi_masuk')==='1';
 function statusTampil(){
   document.getElementById('statusBox').innerHTML = masuk
-  ? '<div style="text-align:center;line-height:1.8"><div style="font-size:22px">🎉</div><b>Selamat! Anda Menjadi Santri Online Bersama Kami</b><br>Pesantren Digital Indonesia<br><span style="font-size:13px;color:#444">Materi sudah terbuka. Selamat belajar, semoga Allah memberkahi ilmu Anda.</span><br><button class="kembali" onclick="keluar()">Keluar / Ganti Akun</button></div>'
+  ? '<div style="text-align:center;line-height:1.8"><div style="font-size:22px"></div><b>Selamat! Anda Menjadi Santri Online Bersama Kami</b><br>Pesantren Digital Indonesia<br><span style="font-size:13px;color:#444">Materi sudah terbuka. Selamat belajar, semoga Allah memberkahi ilmu Anda.</span><br><button class="kembali" onclick="keluar()">Keluar / Ganti Akun</button></div>'
   : '<b>Mode Tamu - Materi Terkunci</b><br>Materi hanya untuk Santri Online. Silakan klik nomor WA Admin di bawah ini untuk daftar, gratis.<br><button class="emas" onclick="document.getElementById(\'daftarBox\').scrollIntoView()">Daftar Gratis - Klik Nomor WA Admin</button>';
 }
 function keluar(){ localStorage.removeItem('pdi_masuk'); masuk=false; statusTampil(); terapkanModeAdmin(); cekGerbang();
+      // Akses masuk tidak ditampilkan di web. Ketuk 3x judul footer untuk membuka masuk.
+      (function(){ var n=0, last=0; var el=document.querySelector('footer .f-judul'); if(!el) return; el.addEventListener('click', function(){ var now=Date.now(); if(now-last>1500) n=0; last=now; n++; if(n>=3){ n=0; var ov=document.getElementById('adminOverlay'); if(ov) ov.classList.add('buka'); } }); })();
 var _hm = location.hash.match(/^#\/halaman\/(.+)$/);
-if(_hm && masuk){ renderHalaman(_hm[1]); } else { tampilkan('beranda'); } }
+if(_hm && masuk){ renderHalaman(_hm[1]); } else if(!masuk){ cekGerbang(); } else { tampilkan('beranda'); } }
 function tampilkan(id){
+  if(!masuk){ cekGerbang(); return; }
   let h = DATA[id]; if(!h) return;
   let html='<div class="breadcrumb">Beranda &gt; '+h.judul+'</div><div class="card"><h2>'+h.judul+'</h2>';
   if(h.kunci && !masuk){ html+='<p class="kecil">Materi hanya untuk Santri Online. Silakan klik nomor WA Admin di bawah ini untuk daftar, gratis.</p><button class="emas" onclick="document.getElementById(\'daftarBox\').scrollIntoView()">Daftar Gratis - Klik Nomor WA Admin</button></div>'; }
@@ -372,10 +381,12 @@ function daftarMateriHalaman(kunciArr){
   return out.slice(0, 20);
 }
 function bukaHalaman(key){
+  if(!masuk){ cekGerbang(); return; }
   if(location.hash !== '#/halaman/' + key) location.hash = '#/halaman/' + key;
   renderHalaman(key);
 }
 function renderHalaman(key){
+  if(!masuk){ cekGerbang(); return; }
   var layar = document.getElementById('layar'); if(!layar) return;
   // Halaman khusus: daftar lengkap 12 Fan
   if(key === 'fan'){
@@ -466,7 +477,7 @@ function hitungWaris(){
   var html='<b>Harta bersih yang dibagikan: '+rupiah(bersih)+'</b><br>(Total '+rupiah(total)+' - Hutang/biaya '+rupiah(hutang)+' - Wasiat '+rupiah(wasiat)+')<br><br>';
   for(var k2 in bag) html+=k2+': <b>'+rupiah(bag[k2])+'</b><br>';
   html+='<br><span class="kecil">'+ket.join('<br>')+'</span>';
-  html+='<br><span class="kecil">Catatan: ini perhitungan sederhana (tanpa aul, radd, umariyatain, dan ahli waris lain seperti saudara/kakek). Untuk kasus nyata, konfirmasi ke ulama / ahli faraid.</span>';
+  html+='<br><span class="kecil">Untuk kepastian, tanyakan kepada ulama / ahli faraid. Perhitungan di sini (tanpa aul, radd, umariyatain, dan ahli waris lain seperti saudara/kakek). Untuk kasus nyata, konfirmasi ke ulama / ahli faraid.</span>';
   box.innerHTML=html;
 }
 function kalkulatorZakatHTML(){
@@ -497,7 +508,7 @@ function hitungZakatMal(){
 }
 function hitungZakatFitrah(){
   var jiwa=angka('z_jiwa'), beras=angka('z_beras'), kg=jiwa*2.5;
-  document.getElementById('z_hasilFitrah').innerHTML='Jumlah jiwa: '+jiwa+'<br>Beras: <b>'+kg+' kg</b><br>Atau uang senilai: <b>'+rupiah(kg*beras)+'</b> (2,5 kg x '+rupiah(beras)+' x '+jiwa+' jiwa).<br><span class="kecil">Catatan: sebagian ulama menganjurkan membayar dengan beras, bukan uang.</span>';
+  document.getElementById('z_hasilFitrah').innerHTML='Jumlah jiwa: '+jiwa+'<br>Beras: <b>'+kg+' kg</b><br>Atau uang senilai: <b>'+rupiah(kg*beras)+'</b> (2,5 kg x '+rupiah(beras)+' x '+jiwa+' jiwa).<br><span class="kecil">Sebagian ulama menganjurkan membayar dengan beras, bukan uang.</span>';
 }
 function hitungZakatProfesi(){
   var gaji=angka('z_gaji'), nisabBulan=(85*angka('z_emas'))/12;
@@ -515,7 +526,7 @@ function isiPopup(key){
   }
   if(key==='daftar') return '<span class="halaman-tag">Daftar Santri</span><h2>Daftar Santri Online Gratis</h2><p class="kecil">Tidak perlu isi nama. Tidak perlu isi nomor HP. Cukup klik nomor di bawah ini, langsung tersambung ke WhatsApp Admin.</p><a href="https://wa.me/6281573960016?text=Assalamu%27alaikum%2C%20saya%20ingin%20daftar%20Santri%20Online%20Gratis%20Pesantren%20Digital%20Indonesia." target="_blank" rel="noopener" onclick="daftarViaWA();tutupPopup()" style="display:block;text-align:center;text-decoration:none;padding:16px;margin:10px 0;border-radius:12px;background:#C9A227;color:#fff;font-size:17px;font-weight:800">Klik di Sini &mdash; Daftar via WA<br><span style="font-size:20px">081573960016</span></a><p class="kecil">Gratis. Tanpa formulir. Tanpa kode. Setelah pesan dibaca Admin, Anda otomatis diterima sebagai Santri Online.</p>';
   if(key==='koreksi') return '<span class="halaman-tag">Koreksi Data</span><h2>Koreksi Data dan Informasi Kontak</h2><p class="kecil">Silakan hubungi jika ada kekeliruan data kitab, penulisan, atau terjemahan. Koreksi dari para asatidz dan santri sangat kami harapkan agar ilmu tetap terjaga keasliannya.</p><p class="kecil">Nomor Koreksi: <a href="https://wa.me/6281573960016" target="_blank" rel="noopener">081573960016</a> (Kang Badar)<br>Official Maktabah: Kp. Sukatani Rt.05 Rw.03, Desa Wangunsari, Kecamatan Cisolok, Kabupaten Sukabumi, Jawa Barat - Kode Pos: 43366<br>Email: <a href="mailto:pesantrendigitalkreatif@gmail.com">pesantrendigitalkreatif@gmail.com</a></p>';
-  if(key==='petunjuk') return '<span class="halaman-tag">Petunjuk</span><h2>Petunjuk Halaman</h2><p class="kecil">1. Klik tombol menu apa pun, terbuka popup halamannya.<br>2. Di dalam popup ada penjelasan dan tombol <b>Salin Coding</b> untuk menempel coding halaman itu ke file lain.<br>3. Klik <b>Buka Halaman Penuh</b> untuk membuka halaman penuhnya di website ini.<br>4. Kalkulator Waris dan Zakat bisa langsung dipakai di dalam popup, tanpa keluar halaman.</p>';
+  
   var h = (typeof HALAMAN!=='undefined') ? HALAMAN[key] : null;
   if(!h) return '<h2>Halaman tidak ditemukan</h2><p class="kecil">Silakan pilih menu lain.</p>';
   var materi = daftarMateriHalaman(h.kunci);
@@ -538,10 +549,10 @@ function editTeksPopup(){
     box.classList.add('popup-edit-aktif');
     box.focus();
     var info = document.getElementById('popupSalinInfo');
-    if(info) info.textContent = 'Mode edit teks aktif: klik teks di popup, ubah, lalu klik Simpan Teks di bawah. Klik lagi untuk berhenti edit.';
+    if(info) info.textContent = 'Edit teks aktif. Ubah teksnya, lalu klik Simpan.';
     // Ubah tombol edit jadi Simpan Teks (cari tombolnya lewat teks)
     var btns = document.querySelectorAll('.popup-editor button');
-    if(btns[0]) { btns[0].textContent = '💾 Simpan Teks'; btns[0].onclick = simpanTeksPopup; }
+    if(btns[0]) { btns[0].textContent = 'Simpan'; btns[0].onclick = simpanTeksPopup; }
   } else {
     box.setAttribute('contenteditable','false');
     box.classList.remove('popup-edit-aktif');
@@ -556,9 +567,9 @@ function simpanTeksPopup(){
   // Simpan isi teks popup sebagai coding kustom halaman ini
   var ok = simpanCodingKustom(popupKey, box.innerHTML);
   var info = document.getElementById('popupSalinInfo');
-  if(info) info.textContent = ok ? 'Teks berhasil disimpan untuk halaman ini. Buka lagi popup ini, editanmu tetap ada.' : 'Gagal menyimpan. Periksa penyimpanan browser.';
+  if(info) info.textContent = ok ? 'Sudah disimpan.' : 'Gagal menyimpan.';
   var btns = document.querySelectorAll('.popup-editor button');
-  if(btns[0]) { btns[0].textContent = '✏️ Edit Teks Manual'; btns[0].onclick = editTeksPopup; }
+  if(btns[0]) { btns[0].textContent = 'Ubah Teks'; btns[0].onclick = editTeksPopup; }
 }
 function bukaEditorCoding(){
   if(!butuhAdmin()) return;
@@ -579,21 +590,18 @@ function simpanCodingPopup(){
   var kode = ta.value;
   var ok = simpanCodingKustom(popupKey, kode);
   var info = document.getElementById('popupSalinInfo');
-  if(info) info.textContent = ok ? 'Coding berhasil disimpan untuk halaman ini. Popup akan menampilkan coding khususmu.' : 'Gagal menyimpan coding.';
+  if(info) info.textContent = ok ? 'Sudah disimpan.' : 'Gagal menyimpan.';
   // Tampilkan hasil coding kustom langsung
   var box = document.getElementById('popupKonten');
-  if(box) box.innerHTML = '<div class="popup-kustom-info">✅ Menampilkan <b>coding kustom</b> untuk halaman ini (hasil edit / tempel). Klik <b>Edit / Tempel Coding</b> untuk mengubah lagi, atau <b>Kembalikan ke Asli</b>.</div>' + kode;
+  if(box) box.innerHTML = kode;
 }
 function kembalikanCodingAsli(){
   if(!butuhAdmin()) return;
   try{ localStorage.removeItem(kunciSimpanPopup(popupKey)); }catch(e){}
   var ed = document.getElementById('popupEditorCoding'); if(ed) ed.style.display='none';
-  var ai = document.getElementById('popupAdminInfo');
-  if(ai) ai.innerHTML = apakahAdmin()
-    ? 'Mode Pengelola aktif. Anda bisa <b>Salin Coding</b> dan <b>Edit</b> halaman ini. <button type="button" onclick="keluarAdmin()" style="width:auto;padding:6px 10px;font-size:12px">Keluar Pengelola</button>'
-    : 'Edit coding hanya untuk <b>Pengelola (081573960016)</b>. Santri tidak bisa membuka / mengedit coding. <button type="button" onclick="butuhAdmin()" style="width:auto;padding:6px 10px;font-size:12px">Masuk Pengelola</button>';
+  // Info pengelola tidak ditampilkan di web.
   var info = document.getElementById('popupSalinInfo');
-  if(info) info.textContent = 'Kembali ke coding asli.';
+  if(info) info.textContent = 'Sudah dikembalikan.';
   // Render ulang popup asli
   var box = document.getElementById('popupKonten');
   if(box) box.innerHTML = isiPopup(popupKey);
@@ -629,27 +637,26 @@ function masukAdmin(){
   var nomor=normalisasiAdmin(inp?inp.value:'');
   var err=document.getElementById('admin_error');
   if(nomor!==ADMIN_NOMOR){
-    if(err) err.textContent='Nomor salah. Hanya pengelola dengan nomor 081573960016 yang bisa membuka dan mengedit coding.';
+    if(err) err.textContent='Nomor tidak sesuai.';
     if(inp) inp.focus();
     return;
   }
   try{ localStorage.setItem('pdi_admin','1'); localStorage.setItem('pdi_admin_wa',ADMIN_NOMOR); }catch(e){}
   terapkanModeAdmin(); tutupAdminLogin();
   var info=document.getElementById('popupSalinInfo');
-  if(info) info.textContent='Masuk sebagai Pengelola berhasil. Sekarang Anda bisa membuka dan mengedit coding.';
-  alert('Masuk sebagai Pengelola berhasil. Sekarang Anda bisa membuka dan mengedit coding.');
+  if(info) info.textContent='Berhasil masuk.';
+  alert('Berhasil masuk.');
 }
 function keluarAdmin(){
   try{ localStorage.removeItem('pdi_admin'); localStorage.removeItem('pdi_admin_wa'); }catch(e){}
   terapkanModeAdmin();
-  alert('Keluar dari mode Pengelola. Coding terkunci lagi.');
+  alert('Sudah keluar.');
 }
 function cekGerbang(){
-  // Santri online = sudah bergabung (pdi_masuk=1). Selain itu, gerbang tampil dan website terkunci.
   var g=document.getElementById('gerbang');
   if(!g) return;
-  if(masuk){ g.classList.remove('buka'); document.body.style.overflow=''; }
-  else { g.classList.add('buka'); document.body.style.overflow='hidden'; }
+  if(masuk){ g.classList.remove('buka'); document.body.style.overflow=''; document.body.classList.remove('terkunci'); }
+  else { g.classList.add('buka'); document.body.style.overflow='hidden'; document.body.classList.add('terkunci'); }
 }
 function gabungViaWA(){
   // Satu klik nomor = bergabung. Pesan WA terbuka, santri tekan Kirim di WA.
@@ -666,13 +673,13 @@ function sayaSudahKirim(){
 
 function bukaPopup(key){
   // Kunci santri: pengguna baru / belum bergabung tidak bisa buka menu apa pun, kecuali daftar
-  if(!masuk && key!=='daftar' && key!=='petunjuk'){ cekGerbang(); return; }
+  if(!masuk && key!=='daftar'){ cekGerbang(); return; }
   popupKey = key;
   var box = document.getElementById('popupKonten');
   if(box){
     var kustom = ambilCodingKustom(key);
     if(kustom){
-      box.innerHTML = '<div class="popup-kustom-info">✅ Menampilkan <b>coding kustom</b> untuk halaman ini (hasil edit / tempel). Klik <b>Edit / Tempel Coding</b> untuk mengubah lagi, atau <b>Kembalikan ke Asli</b>.</div>' + kustom;
+      box.innerHTML = kustom;
     } else {
       box.innerHTML = isiPopup(key);
     }
@@ -709,15 +716,15 @@ function salinCodingPopup(){
   if(!butuhAdmin()) return;
   var kode = buatCodingHalaman(popupKey);
   var info = document.getElementById('popupSalinInfo');
-  function ok(){ if(info) info.textContent='Coding berhasil disalin. Tinggal tempel (paste) ke file HTML Anda.'; }
-  function gagal(){ if(info) info.textContent='Gagal menyalin otomatis. Silakan blok coding di bawah lalu salin manual.'; }
+  function ok(){ if(info) info.textContent='Sudah disalin.'; }
+  function gagal(){ if(info) info.textContent='Gagal menyalin. Salin manual dari kotak di bawah.'; }
   if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(kode).then(ok).catch(gagal); }
   else { var ta=document.createElement('textarea'); ta.value=kode; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); ok(); }catch(e){ gagal(); } document.body.removeChild(ta); }
   // Tampilkan juga codingnya di popup agar bisa diblok + disalin manual
   var box = document.getElementById('popupKonten');
   if(box && !document.getElementById('kodeTempel')){
     var pre=document.createElement('pre'); pre.id='kodeTempel'; pre.textContent=kode;
-    var label=document.createElement('p'); label.className='kecil'; label.innerHTML='<b>Coding siap tempel:</b> blok teks di bawah ini, salin, lalu tempel ke file HTML Anda.';
+    var label=document.createElement('p'); label.className='kecil'; label.innerHTML='Salin dari kotak di bawah.';
     box.appendChild(label); box.appendChild(pre);
   }
 }
@@ -728,6 +735,7 @@ window.addEventListener('hashchange', function(){
 });
 
 function bukaMateri(kata){
+  if(!masuk){ cekGerbang(); return; }
   var inp = document.getElementById('cari');
   if(inp) inp.value = kata;
   cariMateri(kata);
@@ -735,6 +743,7 @@ function bukaMateri(kata){
   if(box) box.scrollIntoView({behavior:'smooth', block:'center'});
 }
 function cariMateri(q){
+  if(!masuk){ cekGerbang(); return; }
   let box=document.getElementById('hasilCari'); if(!q){box.innerHTML='';return;}
   q=q.toLowerCase(); let out='';
   for(let k in DATA){ let d=DATA[k]; if(d.judul && d.judul.toLowerCase().includes(q)) out+='<button onclick="tampilkan(\''+k+'\')">'+d.judul+'</button>'; }
@@ -793,7 +802,7 @@ function daftarViaWA(e){
   statusTampil();
 var _hm = location.hash.match(/^#\/halaman\/(.+)$/);
 if(_hm){ renderHalaman(_hm[1]); } else { tampilkan('beranda'); }
-  document.getElementById('pesanDaftar').innerHTML = '<div style="text-align:center;line-height:1.8;padding:8px 0"><div style="font-size:22px">🎉</div><b>Selamat! Anda Menjadi Santri Online Bersama Kami</b><br>Pesantren Digital Indonesia<br><span style="font-size:13px;color:#444">WhatsApp Admin sedang dibuka. Silakan tekan <b>Kirim (➤)</b> di WhatsApp.<br>Setelah pesan Anda dibaca Admin, Anda otomatis tercatat sebagai Santri Online.<br>Materi sudah terbuka. Selamat belajar.</span></div>';
+  document.getElementById('pesanDaftar').innerHTML = '<div style="text-align:center;line-height:1.8;padding:8px 0"><div style="font-size:22px"></div><b>Selamat! Anda Menjadi Santri Online Bersama Kami</b><br>Pesantren Digital Indonesia<br><span style="font-size:13px;color:#444">WhatsApp Admin sedang dibuka. Silakan tekan <b>Kirim (➤)</b> di WhatsApp.<br>Setelah pesan Anda dibaca Admin, Anda otomatis tercatat sebagai Santri Online.<br>Materi sudah terbuka. Selamat belajar.</span></div>';
   // Biarkan link <a> berjalan apa adanya (paling aman di HP) — jangan cegah kliknya
   // Jadi TIDAK ada e.preventDefault() di sini.
 }
@@ -836,6 +845,7 @@ function salinManual(teks){
 }
 function isiContoh(t){ document.getElementById('f_tanya').value=t; cariJawaban(); }
 function cariJawaban(){
+  if(!masuk){ cekGerbang(); return; }
   let q=document.getElementById('f_tanya').value.trim();
   let box=document.getElementById('hasilTanya');
   if(!q){ box.innerHTML='Silakan tulis pertanyaan Anda terlebih dahulu.'; return; }
@@ -849,6 +859,7 @@ function cariJawaban(){
   box.innerHTML=html;
 }
 function tanyaAdmin(){
+  if(!masuk){ cekGerbang(); return; }
   let q=document.getElementById('f_tanya').value.trim() || 'Saya ingin bertanya seputar ilmu agama.';
   let pesan="Assalamu'alaikum, saya ingin bertanya seputar ilmu agama.\nPertanyaan: "+q+"\nMohon jawabannya berdasarkan data kitab Pesantren Digital Indonesia. Terima kasih.";
   bukaWAAdminDenganFallback(pesan);
